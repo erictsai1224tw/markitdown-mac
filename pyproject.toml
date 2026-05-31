@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "markitdown-mac"
+version = "0.1.0"
+description = "A self-contained macOS app for converting documents to Markdown with MarkItDown."
+requires-python = ">=3.10"
+dependencies = [
+    "markitdown[all]",
+    "pywebview",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+desktop = ["pyinstaller"]
+
+[project.scripts]
+markitdown-app = "markitdown_web.desktop:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/markitdown_web"]
